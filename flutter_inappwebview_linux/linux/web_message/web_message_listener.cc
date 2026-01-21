@@ -58,12 +58,10 @@ WebMessageListener::WebMessageListener(FlBinaryMessenger* messenger,
   
   channelDelegate_ = std::make_unique<WebMessageListenerChannelDelegate>(
       this, messenger, channelName);
-  
-  debugLog("WebMessageListener created: " + channelName);
 }
 
 WebMessageListener::~WebMessageListener() {
-  debugLog("WebMessageListener destroyed: " + id_ + "_" + jsObjectName_);
+  debugLog("dealloc WebMessageListener");
   dispose();
 }
 
